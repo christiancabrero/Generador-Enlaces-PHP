@@ -92,7 +92,7 @@ $phpVersion = htmlspecialchars(PHP_VERSION, ENT_QUOTES, 'UTF-8');
                 <form id="scanForm" class="card config-card" novalidate>
                     <div class="card-header">
                         <h2 data-i18n="configTitle">Configuración del escaneo</h2>
-                        <button type="button" id="openPresetsBtn" class="link-btn" data-i18n="browsePresets">Ver 12 ejemplos →</button>
+                        <button type="button" id="openPresetsBtn" class="link-btn" data-i18n="browsePresets">Ver 20 ejemplos →</button>
                     </div>
 
                     <div class="field">
@@ -265,9 +265,10 @@ $phpVersion = htmlspecialchars(PHP_VERSION, ENT_QUOTES, 'UTF-8');
                             <h3 data-i18n="emptyTitle">Listo para indexar enlaces</h3>
                             <p data-i18n="emptySubtitle">Elige uno de los 12 sitios de ejemplo o escribe tu plantilla URL y pulsa Generar.</p>
                             <div class="empty-actions">
-                                <button type="button" class="btn-secondary quick-run" data-preset="hackernews">▶ Hacker News</button>
-                                <button type="button" class="btn-secondary quick-run" data-preset="wikipedia-es">▶ Wikipedia ES</button>
-                                <button type="button" class="btn-secondary quick-run" data-preset="pokeapi">▶ PokéAPI</button>
+                                <button type="button" class="btn-secondary quick-run" data-preset="elhacker">▶ ElHacker.net</button>
+                                <button type="button" class="btn-secondary quick-run" data-preset="debian-forums">▶ Debian Forums</button>
+                                <button type="button" class="btn-secondary quick-run" data-preset="moddb">▶ ModDB</button>
+                                <button type="button" class="btn-secondary quick-run" data-preset="github-gists">▶ GitHub Gists</button>
                             </div>
                         </div>
 
@@ -293,14 +294,15 @@ $phpVersion = htmlspecialchars(PHP_VERSION, ENT_QUOTES, 'UTF-8');
             <div class="section-header">
                 <div>
                     <h2 data-i18n="presetsTitle">Galería de sitios de ejemplo</h2>
-                    <p class="subtitle" data-i18n="presetsSubtitle">12 sitios públicos verificados con query strings (?id=, ?curid=), rutas numéricas, relleno de ceros y APIs JSON.</p>
+                    <p class="subtitle" data-i18n="presetsSubtitle">20 sitios públicos verificados: foros clásicos (?topic=, ?t=), portales de descargas, pastebins, query strings y APIs JSON.</p>
                 </div>
                 <div class="category-pills" id="categoryFilter">
-                    <button type="button" class="chip active" data-cat="all" data-i18n="catAll">Todos (12)</button>
+                    <button type="button" class="chip active" data-cat="all" data-i18n="catAll">Todos (20)</button>
+                    <button type="button" class="chip" data-cat="forum" data-i18n="catForum">Foros</button>
+                    <button type="button" class="chip" data-cat="downloads" data-i18n="catDownloads">Descargas</button>
+                    <button type="button" class="chip" data-cat="pastebin">Pastebin</button>
                     <button type="button" class="chip" data-cat="query">Query String</button>
-                    <button type="button" class="chip" data-cat="html">Web / HTML</button>
-                    <button type="button" class="chip" data-cat="reference" data-i18n="catRef">Referencia</button>
-                    <button type="button" class="chip" data-cat="api">REST API / JSON</button>
+                    <button type="button" class="chip" data-cat="api">Web / JSON</button>
                 </div>
             </div>
             <div class="presets-grid" id="presetsGrid"></div>

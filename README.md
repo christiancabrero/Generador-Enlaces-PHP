@@ -24,9 +24,9 @@
 
 *Interfaz principal con streaming SSE en vivo, métricas de latencia y resultados de Hacker News (`?id={id}`).*
 
-![Galería de 12 sitios de ejemplo](docs/presets.png)
+![Galería de 20 sitios de ejemplo](docs/presets.png)
 
-*Galería integrada con 12 sitios públicos verificados listos para probar con un clic.*
+*Galería integrada con 20 sitios públicos verificados (foros, portales de descargas, pastebins, query strings y APIs).*
 
 </div>
 
@@ -68,7 +68,7 @@ php -S 127.0.0.1:8080
 ```
 
 Abre **[http://127.0.0.1:8080](http://127.0.0.1:8080)** en tu navegador:
-1. Selecciona uno de los **12 sitios de ejemplo** o introduce tu propia plantilla URL (p. ej. `https://es.wikipedia.org/?curid={id}`).
+1. Selecciona uno de los **20 sitios de ejemplo** (foros, descargas, pastebins, query strings o APIs) o introduce tu propia plantilla URL (p. ej. `https://foro.elhacker.net/index.php?topic={id}`).
 2. Ajusta el rango (`Inicio`, `Fin`, `Paso`, `Ceros`) y el motor de extracción (`Auto`, `CSS`, `Regex`, `JSON`).
 3. Opcionalmente activa **Solo HTTP 2xx** o **Guardar en SQLite**.
 4. Pulsa **Generar enlaces** y observa los resultados en tiempo real. Exporta a HTML, JSON, CSV o Markdown con un clic.
@@ -76,7 +76,7 @@ Abre **[http://127.0.0.1:8080](http://127.0.0.1:8080)** en tu navegador:
 ### 💻 Uso por consola (CLI)
 
 ```bash
-# Listar los 12 sitios de ejemplo
+# Listar los 20 sitios de ejemplo
 php bin/generador --list-presets
 
 # Ejecutar un preset y guardar en SQLite
@@ -123,7 +123,7 @@ cd Generador-Enlaces-PHP
 php -S 127.0.0.1:8080
 ```
 
-Visit **[http://127.0.0.1:8080](http://127.0.0.1:8080)**, pick any of the **12 built-in example sites** or type your URL template, configure your range and extraction mode, and click **Generate Links**.
+Visit **[http://127.0.0.1:8080](http://127.0.0.1:8080)**, pick any of the **20 built-in example sites** (forums, download portals, pastebins, query strings & APIs) or type your URL template, configure your range and extraction mode, and click **Generate Links**.
 
 ### 💻 CLI Usage
 
@@ -157,7 +157,7 @@ cd Generador-Enlaces-PHP
 php -S 127.0.0.1:8080
 ```
 
-Ouvrez **[http://127.0.0.1:8080](http://127.0.0.1:8080)** dans votre navigateur, sélectionnez l’un des **12 sites d’exemple** ou saisissez votre modèle URL, puis cliquez sur **Générer les liens**.
+Ouvrez **[http://127.0.0.1:8080](http://127.0.0.1:8080)** dans votre navigateur, sélectionnez l’un des **20 sites d’exemple** (forums, portails de téléchargement, pastebins, query strings et APIs) ou saisissez votre modèle URL, puis cliquez sur **Générer les liens**.
 
 ```bash
 # Exemple en ligne de commande
@@ -188,7 +188,7 @@ cd Generador-Enlaces-PHP
 php -S 127.0.0.1:8080
 ```
 
-ブラウザで **[http://127.0.0.1:8080](http://127.0.0.1:8080)** を開き、内蔵の **12 個のサンプルサイト** を選ぶか URL テンプレートを入力して「リンクを生成」をクリックします。
+ブラウザで **[http://127.0.0.1:8080](http://127.0.0.1:8080)** を開き、内蔵の **20 個のサンプルサイト**（フォーラム・ダウンロードサイト・Pastebin・クエリ文字列・API）を選ぶか URL テンプレートを入力して「リンクを生成」をクリックします。
 
 ```bash
 # CLI 実行例
@@ -219,7 +219,7 @@ cd Generador-Enlaces-PHP
 php -S 127.0.0.1:8080
 ```
 
-在浏览器打开 **[http://127.0.0.1:8080](http://127.0.0.1:8080)**，选择内置的 **12 个示例网站** 或输入自定义 URL 模板，点击 **生成链接** 即可开始实时抓取。
+在浏览器打开 **[http://127.0.0.1:8080](http://127.0.0.1:8080)**，选择内置的 **20 个示例网站**（论坛、下载站、Pastebin、查询参数与 API）或输入自定义 URL 模板，点击 **生成链接** 即可开始实时抓取。
 
 ```bash
 # 命令行示例
@@ -228,22 +228,30 @@ php bin/generador --preset=rickandmorty --start=1 --end=10 --format=markdown --o
 
 ---
 
-## 🌐 Built-in Example Sites / Sitios de Ejemplo (12)
+## 🌐 Built-in Example Sites / Sitios de Ejemplo (20)
 
 | # | Site | Category | URL Template | Mode / Pattern | Default Range |
 |---:|---|---|---|---|---|
-| 1 | **Hacker News** | Query String | `https://news.ycombinator.com/item?id={id}` | `CSS`: `.titleline > a` | `1..8` |
-| 2 | **Wikipedia (ES)** | Query String | `https://es.wikipedia.org/?curid={id}` | `CSS`: `h1` | `100..108` |
-| 3 | **Wikipedia (EN)** | Query String | `https://en.wikipedia.org/?curid={id}` | `CSS`: `h1` | `12..25` |
-| 4 | **PHP Bug Tracker** | Query String | `https://bugs.php.net/bug.php?id={id}` | `CSS`: `title` | `80000..80007` |
-| 5 | **xkcd Comics** | Web / HTML | `https://xkcd.com/{id}/` | `CSS`: `#ctitle` | `1..10` |
-| 6 | **IETF RFC Editor** | Reference | `https://www.rfc-editor.org/info/rfc{id}` | `CSS`: `title` | `9110..9116` |
-| 7 | **OEIS Sequences** | Reference | `https://oeis.org/A{id:06}` | `CSS`: `title` | `40..46` |
-| 8 | **JSONPlaceholder** | REST API | `https://jsonplaceholder.typicode.com/posts/{id}` | `JSON`: `title` | `1..10` |
-| 9 | **PokéAPI** | REST API | `https://pokeapi.co/api/v2/pokemon/{id}` | `JSON`: `name` | `1..10` |
-| 10 | **Rick & Morty API** | REST API | `https://rickandmortyapi.com/api/character/{id}` | `JSON`: `name` | `1..10` |
-| 11 | **DummyJSON Products** | REST API | `https://dummyjson.com/products/{id}` | `JSON`: `title` | `1..10` |
-| 12 | **TVMaze Shows** | REST API | `https://api.tvmaze.com/shows/{id}` | `JSON`: `name` | `1..10` |
+| 1 | **ElHacker.net** | Forum (`?topic=`) | `https://foro.elhacker.net/index.php?topic={id}` | `CSS`: `title` | `500000..500007` |
+| 2 | **Debian User Forums** | Forum (`?t=`) | `https://forums.debian.net/viewtopic.php?t={id}` | `CSS`: `title` | `155000..155007` |
+| 3 | **Arch Linux BBS** | Forum (`?id=`) | `https://bbs.archlinux.org/viewtopic.php?id={id}` | `CSS`: `title` | `295000..295007` |
+| 4 | **Hacker News** | Forum (`?id=`) | `https://news.ycombinator.com/item?id={id}` | `CSS`: `.titleline > a` | `1..8` |
+| 5 | **Vim.org Scripts** | Downloads (`?script_id=`) | `https://www.vim.org/scripts/script.php?script_id={id}` | `CSS`: `title` | `1..8` |
+| 6 | **ModDB Downloads** | Downloads | `https://www.moddb.com/downloads/{id}` | `CSS`: `title` | `100..107` |
+| 7 | **GNOME Extensions** | Downloads | `https://extensions.gnome.org/extension/{id}/` | `CSS`: `title` | `19..26` |
+| 8 | **LibreOffice Extensions** | Downloads | `https://extensions.libreoffice.org/en/extensions/show/{id}` | `CSS`: `title` | `100..107` |
+| 9 | **Freesound Audio** | Downloads | `https://freesound.org/s/{id}/` | `CSS`: `title` | `100..107` |
+| 10 | **GitHub Gists** | Pastebin / JSON | `https://api.github.com/gists/{id}` | `JSON`: `description` | `1..10` |
+| 11 | **Pastebin.pl** | Pastebin | `https://pastebin.pl/view/{id}` | `CSS`: `title` | `1..6` |
+| 12 | **Debian Pastezone** | Pastebin | `https://paste.debian.net/{id}/` | `CSS`: `title` | `1335000..1335007` |
+| 13 | **Paste.ee** | Pastebin | `https://paste.ee/p/{id}` | `CSS`: `title` | `1..6` |
+| 14 | **Wikipedia (ES)** | Query String | `https://es.wikipedia.org/?curid={id}` | `CSS`: `h1` | `100..108` |
+| 15 | **PHP Bug Tracker** | Query String | `https://bugs.php.net/bug.php?id={id}` | `CSS`: `title` | `80000..80007` |
+| 16 | **IETF RFC Editor** | Reference | `https://www.rfc-editor.org/info/rfc{id}` | `CSS`: `title` | `9110..9116` |
+| 17 | **OEIS Sequences** | Zero-Pad | `https://oeis.org/A{id:06}` | `CSS`: `title` | `40..46` |
+| 18 | **xkcd Comics** | Web / HTML | `https://xkcd.com/{id}/` | `CSS`: `#ctitle` | `1..10` |
+| 19 | **PokéAPI** | REST API | `https://pokeapi.co/api/v2/pokemon/{id}` | `JSON`: `name` | `1..10` |
+| 20 | **JSONPlaceholder** | REST API | `https://jsonplaceholder.typicode.com/posts/{id}` | `JSON`: `title` | `1..10` |
 
 ---
 
@@ -258,7 +266,7 @@ Generador-Enlaces-PHP/
 ├── src/
 │   ├── bootstrap.php          # PHP 8.6 runtime guard & PSR-4 autoloader
 │   ├── Config/
-│   │   ├── ExampleSites.php   # 12 verified example site presets
+│   │   ├── ExampleSites.php   # 20 verified example site presets (forums, downloads, pastebins, APIs)
 │   │   ├── ExportFormat.php   # Backed enum (HTML, JSON, CSV, Markdown)
 │   │   └── ExtractionMode.php # Backed enum (Auto, CSS, Regex, JSON)
 │   ├── Model/

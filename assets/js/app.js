@@ -183,7 +183,7 @@
     }
 
     function renderQuickPresets() {
-        const featured = ['hackernews', 'wikipedia-es', 'xkcd', 'pokeapi', 'oeis'];
+        const featured = ['elhacker', 'debian-forums', 'moddb', 'github-gists', 'vim-scripts'];
         el.quickPresets.innerHTML = presets
             .filter((p) => featured.includes(p.id))
             .map(
