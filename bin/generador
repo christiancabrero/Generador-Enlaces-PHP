@@ -1,0 +1,156 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+require_once dirname(__DIR__) . '/src/bootstrap.php';
+
+use App\Config\ExampleSites;
+use App\Config\ExportFormat;
+use App\Model\LinkResult;
+use App\Model\ScanConfig;
+use App\Service\Exporter;
+use App\Service\LinkScanner;
+use App\Storage\SqliteRepository;
+
+$options = getopt('', [
+    'url:',
+    'preset:',
+    'list-presets',
+    'start::',
+    'end::',
+    'step::',
+    'padding::',
+    'mode::',
+    'pattern::',
+    'concurrency::',
+    'timeout::',
+    'only-ok',
+    'sqlite',
+    'format::',
+    'output::',
+    'help',
+]);
+
+if (isset($options['help']) || $argc <= 1) {
+    echo <<<TXT
+Generador de Enlaces PHP 8.6 (CLI)
+
+Usage:
+  php bin/generador --url="https://es.wikipedia.org/?curid={id}" --start=100 --end=105
+  php bin/generador --preset=hackernews --format=markdown --output=hn.md
+  php bin/generador --list-presets
+
+Options:
+  --url=TEMPLATE       URL prefix or template with {id} / {id:06}
+  --preset=ID          Use one of the built-in example sites
+  --list-presets       Show all built-in example sites
+  --start=N            Start index (default: 1)
+  --end=N              End index (default: 10)
+  --step=N             Increment step (default: 1)
+  --padding=N          Zero-padding width (default: 0)
+  --mode=MODE          Extraction mode: auto | css | regex | json
+  --pattern=EXPR       CSS selector, regex pattern, or JSON dot-path
+  --concurrency=N      Parallel requests 1..15 (default: 5)
+  --timeout=SEC        Request timeout in seconds 3..60 (default: 12)
+  --only-ok            Keep only HTTP 2xx links
+  --sqlite             Persist scan into data/enlaces.sqlite
+  --format=FMT         Output format: table | html | json | csv | markdown
+  --output=FILE        Save formatted output to file
+  --help               Show this help message
+
+TXT;
+    exit(0);
+}
+
+if (isset($options['list-presets'])) {
+    foreach (ExampleSites::all() as $preset) {
+        printf("%-16s | %-10s | %s (%d..%d)\n", $preset['id'], $preset['badge'], $preset['url'], $preset['start'], $preset['end']);
+    }
+    exit(0);
+}
+
+$params = [];
+if (isset($options['preset'])) {
+    $presetId = strtolower((string) $options['preset']);
+    foreach (ExampleSites::all() as $p) {
+        if ($p['id'] === $presetId) {
+            $params = [
+                'url' => $p['url'],
+                'start' => $p['start'],
+                'end' => $p['end'],
+                'step' => $p['step'],
+                'padding' => $p['padding'],
+                'mode' => $p['mode'],
+                'pattern' => $p['pattern'],
+            ];
+            break;
+        }
+    }
+    if ($params === []) {
+        fwrite(STDERR, "Unknown preset: {$presetId}\n");
+        exit(1);
+    }
+}
+
+foreach (['url', 'start', 'end', 'step', 'padding', 'mode', 'pattern', 'concurrency', 'timeout'] as $key) {
+    if (isset($options[$key]) && $options[$key] !== false) {
+        $params[$key] = $options[$key];
+    }
+}
+$params['only_ok'] = isset($options['only-ok']);
+$params['save_sqlite'] = isset($options['sqlite']);
+
+try {
+    $config = ScanConfig::fromArray($params);
+    $scanner = new LinkScanner();
+    $result = $scanner->scan($config);
+
+    if ($config->saveSqlite) {
+        $repo = new SqliteRepository();
+        $scanId = $repo->saveScan($config, $result['summary'], $result['results']);
+        fwrite(STDERR, "Saved to SQLite as scan #{$scanId}\n");
+    }
+
+    $format = strtolower((string) ($options['format'] ?? 'table'));
+    $items = array_map(static fn (LinkResult $r): array => $r->toArray(), $result['results']);
+    $meta = [
+        'url_template' => $config->template->rawTemplate,
+        'created_at' => date('Y-m-d H:i:s'),
+    ];
+
+    if ($format === 'table') {
+        $lines = [];
+        foreach ($items as $it) {
+            $lines[] = sprintf(
+                "#%-6s | HTTP %3d | %6.1fms | %-48s | %s",
+                $it['index'],
+                $it['status_code'],
+                $it['duration_ms'],
+                mb_substr((string) ($it['title'] ?: '(no title)'), 0, 48),
+                $it['url']
+            );
+        }
+        $lines[] = sprintf(
+            "\nDone: %d/%d OK in %.1f ms (PHP %s)",
+            $result['summary']->okCount,
+            $result['summary']->totalRequested,
+            $result['summary']->elapsedMs(),
+            PHP_VERSION
+        );
+        $rendered = implode("\n", $lines) . "\n";
+    } else {
+        $exporter = new Exporter();
+        $rendered = $exporter->render(ExportFormat::fromInput($format), $items, $meta);
+    }
+
+    if (isset($options['output']) && is_string($options['output']) && $options['output'] !== '') {
+        file_put_contents($options['output'], $rendered);
+        fwrite(STDERR, "Written output to {$options['output']}\n");
+    } else {
+        echo $rendered;
+    }
+} catch (Throwable $e) {
+    fwrite(STDERR, 'Error: ' . $e->getMessage() . "\n");
+    exit(1);
+}

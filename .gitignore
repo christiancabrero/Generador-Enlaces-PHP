@@ -1,0 +1,12 @@
+/vendor/
+/data/*.sqlite
+/data/*.sqlite-*
+/exports/*.html
+/exports/*.json
+/exports/*.csv
+/exports/*.md
+enlaces_generados.html
+.DS_Store
+.idea/
+.vscode/
+*.log

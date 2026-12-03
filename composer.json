@@ -1,0 +1,42 @@
+{
+  "name": "christiancabrero/generador-enlaces-php",
+  "description": "Modern PHP 8.6 concurrent URL & query-string link indexer with live SSE streaming, CSS/Regex/JSON extraction, SQLite history, and multi-format export.",
+  "type": "project",
+  "keywords": [
+    "php",
+    "php86",
+    "link-generator",
+    "query-string",
+    "scraper",
+    "crawler",
+    "indexer",
+    "sqlite"
+  ],
+  "authors": [
+    {
+      "name": "Christian Cabrero",
+      "homepage": "https://github.com/christiancabrero"
+    }
+  ],
+  "require": {
+    "php": "^8.6",
+    "ext-curl": "*",
+    "ext-dom": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*",
+    "ext-pdo": "*",
+    "ext-pdo_sqlite": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  },
+  "bin": [
+    "bin/generador"
+  ],
+  "scripts": {
+    "serve": "php -S 127.0.0.1:8080",
+    "lint": "find src api.php index.php bin/generador -type f -exec php -l {} +"
+  }
+}
